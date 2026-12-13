@@ -58,6 +58,7 @@ body {font-family:'DM Sans',Arial,sans-serif}
 .portal-search-submit:hover {background:#f2d59f}
 .portal-search-submit:focus-visible {outline:2px solid hsl(var(--ring));outline-offset:3px}
 @media(max-width:560px) {.portal-search-trigger{width:36px;height:36px}.portal-search-dialog{padding:24px 20px;gap:22px}.portal-search-heading h2{font-size:26px}.portal-search-bottom{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px) {.portal-header .portal-account{width:36px;padding:0;flex:none}.portal-header .portal-account span{display:none}}
 @media(max-width:360px) {.portal-header .portal-brand{width:110px}.portal-header .portal-enter{padding:0 8px}.portal-header .portal-header-actions{gap:3px}}
 .portal-enter,.portal-register,.portal-account {display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 16px;border-radius:11px;font-size:12px}
 .portal-enter,.portal-account {border:1px solid #ffffff88;background:#ffffff11;color:#fff}
