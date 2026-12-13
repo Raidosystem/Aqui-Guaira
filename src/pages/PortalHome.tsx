@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Search, MapPin, Store, Newspaper, Heart, ArrowRight, User, ArrowUpRight, Building2, Image as ImageIcon, Loader2 } from 'lucide-react';
+import { MapPin, Store, Newspaper, Heart, ArrowRight, User, ArrowUpRight, Building2, Image as ImageIcon, Loader2 } from 'lucide-react';
 import Header from '@/components/portal/PortalHeader';
 import { cityShortcuts } from '@/components/portal/navigation';
 import CityMap from '@/components/portal/CityMap';
@@ -10,7 +10,6 @@ import CityOverviewCard from '@/components/CityOverviewCard';
 import { LoginDialog } from '@/components/LoginDialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { useAuth } from '@/contexts/AuthContext';
-import { BAIRROS_GUAIRA } from '@/data/bairros';
 import { loadPortalCompanies, loadPortalListings, loadPortalPosts, type PortalListing } from '@/lib/portal';
 import '@/styles/maquette-home.css';
 
@@ -33,11 +32,8 @@ function ListingImage({ listing }: { listing: PortalListing }) {
 const priceLabel = (price: number | null) => price == null ? 'Consulte o anunciante' : Number(price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 export default function PortalHome() {
-  const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
-  const [search, setSearch] = useState('');
-  const [neighborhood, setNeighborhood] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [listingCategory, setListingCategory] = useState('Todos');
   const [sort, setSort] = useState('recent');
@@ -60,13 +56,6 @@ export default function PortalHome() {
   }, [location.hash]);
 
   const openAuth = (tab: 'login' | 'register') => { setAuthTab(tab); setLoginOpen(true); };
-  const searchCompanies = (event: React.FormEvent) => {
-    event.preventDefault();
-    const params = new URLSearchParams();
-    if (search.trim()) params.set('search', search.trim());
-    if (neighborhood) params.set('bairro', neighborhood);
-    navigate('/empresas' + (params.size ? '?'+params.toString() : ''));
-  };
 
   return <div className="portal-home" id="top">
     <div className="photo-backdrop"/>
@@ -78,12 +67,6 @@ export default function PortalHome() {
             <div className="eyebrow">BEM-VINDO A GUAÍRA · SP</div>
             <h1>Tudo de <em>Guaíra</em><br/>em um só lugar.</h1>
             <p>Empresas, serviços, produtos, eventos, notícias e muito mais.<br/>Conectando você com o que é da nossa cidade.</p>
-            <form className="searchbar" onSubmit={searchCompanies}>
-              <Search size={20}/>
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="O que você está procurando?" aria-label="Buscar empresas"/>
-              <label className="location"><MapPin size={17}/><select aria-label="Bairro" value={neighborhood} onChange={e => setNeighborhood(e.target.value)}><option value="">Em toda a cidade</option>{BAIRROS_GUAIRA.map(bairro => <option key={bairro}>{bairro}</option>)}</select></label>
-              <button className="search-submit" aria-label="Pesquisar"><Search size={20}/></button>
-            </form>
             <nav className="shortcut-grid" aria-label="Acessos da cidade">{cityShortcuts.map(({name,text,to,icon:Icon}) => <Link to={to} key={to}><Icon size={27} strokeWidth={1.2} aria-hidden="true"/><strong>{name}</strong><span>{text}</span></Link>)}</nav>
           </section>
           <div className="feature-row">

@@ -1,6 +1,6 @@
 # Integração local do Aqui Guaíra
 
-- Repositório de origem: `Raidosystem/Aqui-Guaira`; cópia de trabalho separada em `Downloads/Aqui-Guaira-integracao`.
+- Repositório de origem: `Raidosystem/Aqui-Guaira`; pasta canônica de trabalho em `/Users/gruporaval/Documents/Aqui_Guaira`. Preservar as cópias anteriores como referência.
 - Decisão do usuário: usar o visual da maquete `../Aqui-Guaira-maquete-interativa` com as funcionalidades do repositório.
 - Destinos exclusivos: ler `AMBIENTE-DO-PROJETO.md` antes de qualquer operação. Não acessar outro repositório, projeto Supabase ou projeto Vercel para este trabalho.
 - Em 28/09/2026 o usuário autorizou expressamente backup, revisão de todos os caminhos e publicação deste layout em `Raidosystem/Aqui-Guaira` / `radiosystem/aqui-guaira`, após verificar o backup e os contratos afetados. Essa autorização substitui a restrição local anterior somente para esta entrega. Não estender a autorização a releases futuras.
@@ -36,3 +36,11 @@ Refinamento visual solicitado: logos maiores e anúncios mais bem apresentados. 
 Ampliar Empresas em destaque para ocupar toda a largura da coluna principal, aumentando proporcionalmente os logos sem cortes ou deformação. Mover o cartão Guaíra é a nossa casa para o lugar da imagem/frase Juntos, fazemos uma Guaíra melhor, abaixo do Marketplace e ao lado do login. Preservar exatamente a largura dessa posição lateral e o acesso a Sobre Guaíra; remover somente a antiga frase/cartão substituído.
 
 Acrescentar D&D Supermercados às empresas em destaque sem retirar ACIG, All Import ou Grupo RaVal. Usar o PDF da marca fornecido pelo usuário, o título “D&D Supermercados” e o slogan “O lugar certo para você e sua família!”. Manter a troca a cada 5 segundos. Como o usuário não forneceu site nem declarou parceria para D&D, não inventar link nem selo de parceira.
+
+## Busca e atalhos — aprovação de 13/12/2026
+
+O usuário aprovou retirar o formulário grande da inicial e abrir a busca completa por uma lupa no cabeçalho, inclusive no celular. Preservar o filtro de bairro e os parâmetros da busca em `/empresas` para permitir recarga. Usar uma projeção explícita de dados públicos do catálogo, sem contatos legados ou dados dos responsáveis e sem depender das colunas de contatos públicos ainda não instaladas. Manter essa consulta separada do helper do login legado de empresas.
+
+Os seis atalhos aprovados são: Ofertas dos mercados, Vagas de Emprego, Saúde na Prática, Aqui Resolve, Serviços por Bairro e Escolas e Creches. Aqui Resolve usa “Profissionais perto de você”. Retirar Ofertas, Serviços por Bairro e Escolas do Mais; levar Mural, Ocorrências e Pets ao Mais, preservando Achados e Perdidos, Farmácia de Plantão, Sua Empresa e Sobre Guaíra. Esta decisão substitui a lista anterior dos seis atalhos.
+
+Depois dos testes locais, o usuário autorizou expressamente commit, push e deploy automático pela Vercel desta entrega de busca e navegação. Preparar sobre a main atual e preservar as alterações locais de segurança, Auth, PDFs e SQL na pasta canônica. Esta publicação de interface não comprova o fechamento do Real Contract Gate de segurança.

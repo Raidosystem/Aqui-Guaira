@@ -1,3 +1,4 @@
+import { buscarEmpresasCatalogo } from '@/lib/company-catalog';
 import { PortalBackButton } from "@/components/portal/PortalBackButton";
 /*
 ╔═══════════════════════════════════════════════════════════════════════════════╗
@@ -20,7 +21,7 @@ import { PortalBackButton } from "@/components/portal/PortalBackButton";
 */
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -37,7 +38,6 @@ import categoriasData from '@/data/categorias-empresas.json';
 import { BAIRROS_GUAIRA } from '@/data/bairros';
 
 import {
-  buscarEmpresas,
   buscarCategorias,
   adicionarFavoritoUsuario,
   removerFavoritoUsuario,
@@ -62,8 +62,9 @@ const haversineKm = (lat1: number, lon1: number, lat2: number, lon2: number) => 
 
 const Empresas = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user } = useAuth();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState<string>("todas");
   const [bairro, setBairro] = useState<string>("todos");
@@ -78,6 +79,7 @@ const Empresas = () => {
   const [categorias, setCategorias] = useState<string[]>([]);
   const [bairros, setBairros] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [favoritos, setFavoritos] = useState<Set<string>>(new Set());
   const [showLogin, setShowLogin] = useState(false);
   const [empresaPendente, setEmpresaPendente] = useState<string | null>(null);
@@ -103,19 +105,17 @@ const Empresas = () => {
     const bairroParam = searchParams.get('bairro');
     const localCategory = categoriasData.categorias.find(item => item.id === categoriaId || item.nome === categoriaNome);
     const categoryName = localCategory?.nome || (categoriaId ? empresas.find(item => item.categoria_id === categoriaId)?.categoria_nome : undefined);
-    if (categoryName) setCategoria(categoryName);
-    if (searchTerm !== null) setBusca(searchTerm);
-    if (bairroParam !== null) setBairro(bairroParam || 'todos');
-    if ((categoriaId || categoriaNome || searchTerm !== null || bairroParam !== null) && (!categoriaId || categoryName || !loading)) {
-      setSearchParams({}, { replace: true });
-    }
-  }, [searchParams, navigate, setSearchParams, empresas, loading]);
+    setCategoria(categoryName || 'todas');
+    setBusca(searchTerm ?? '');
+    setBairro(bairroParam || 'todos');
+  }, [searchParams, location.key, navigate, empresas]);
 
   const carregarDados = async () => {
     setLoading(true);
+    setLoadError(false);
     try {
       // Buscar empresas
-      const empresasData = await buscarEmpresas();
+      const empresasData = await buscarEmpresasCatalogo();
       setEmpresas(empresasData as EmpresaCompleta[]);
 
       // Debug: verificar subcategorias das empresas carregadas
@@ -140,6 +140,7 @@ const Empresas = () => {
       const favoritosData = await buscarFavoritosUsuario('empresa');
       setFavoritos(new Set(favoritosData.map(f => f.item_id)));
     } catch (error) {
+      setLoadError(true);
       console.error('Erro ao carregar dados:', error);
       toast("Erro ao carregar empresas", { description: "Tente novamente mais tarde" });
     } finally {
@@ -353,6 +354,12 @@ const Empresas = () => {
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <span className="ml-3 text-muted-foreground">Carregando empresas...</span>
           </div>
+        ) : loadError ? (
+          <div role="alert" className="text-center py-16 px-4 space-y-4">
+            <h2 className="text-xl font-semibold">Não foi possível carregar as empresas</h2>
+            <p className="text-muted-foreground">Tente novamente em instantes.</p>
+            <Button onClick={carregarDados}>Tentar novamente</Button>
+          </div>
         ) : (
           <>
             {/* Filtros de Busca e Identificação */}
@@ -563,7 +570,7 @@ const Empresas = () => {
                         Nenhuma empresa encontrada
                       </h3>
                       <p className="text-sm text-muted-foreground mb-4">
-                        {busca && `Não há empresas cadastradas que correspondam a "${busca}".`}
+                        {busca && `Não há empresas cadastradas que correspondam a "${busca}"${bairro !== "todos" ? ` no bairro "${bairro}"` : ''}.`}
                         {!busca && categoria !== "todas" && `Não há empresas na categoria "${categoria}".`}
                         {!busca && categoria === "todas" && bairro !== "todos" && `Não há empresas no bairro "${bairro}".`}
                       </p>

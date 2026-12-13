@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { logout } from '@/lib/supabase';
 import { getBuscaCepUrl, getGeradorCurriculoUrl } from '@/lib/ferramentas';
 import { cityShortcuts } from './navigation';
+import PortalSearch from './PortalSearch';
 import { LoginDialog } from '@/components/LoginDialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -15,10 +16,11 @@ const navigation = [
   ['Marketplace', '/marketplace'], ['Meus Locais', '/meus-locais'],
 ];
 const services = [
-  ['Serviços', '/servicos-por-bairro'],
-  ['Ofertas dos mercados', '/ofertas'],
+  ['Mural', '/mural'],
+  ['Ocorrências', '/ocorrencias'],
+  ['Pets e Adoção', '/pets-perdidos'],
   ['Achados e Perdidos', '/achados-perdidos'], ['Farmácia de Plantão', '/farmacia-plantao'],
-  ['Escolas e Creches', '/escolas-creches'], ['Sua Empresa', '/sua-empresa'],
+  ['Sua Empresa', '/sua-empresa'],
   ['Sobre Guaíra', '/#sobre-guaira'],
 ];
 
@@ -51,6 +53,7 @@ export default function PortalHeader() {
         </DropdownMenu>
       </nav>
       <div className="portal-header-actions">
+        <PortalSearch/>
         {user ? <DropdownMenu>
           <DropdownMenuTrigger className="portal-account" aria-label="Minha conta"><User size={16}/><span>{user.nome || 'Minha conta'}</span></DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="portal-menu-content">

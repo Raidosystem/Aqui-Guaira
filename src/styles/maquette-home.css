@@ -117,6 +117,7 @@
 @media(max-width:560px){.portal-home .portal-header .portal-theme{display:grid}.portal-home .portal-city-story .p-6{padding:18px}.portal-home .profile-card .avatar{display:none}.portal-home .profile-card strong{font-size:12px}.portal-home .profile-card small{font-size:10px}.portal-home .profile-preview{height:150px}.portal-home .side-bottom{grid-template-columns:1fr 1.2fr;height:340px}.portal-home .market-controls{flex-wrap:wrap}.portal-home .market-tabs{max-width:100%}}
 
 /* Desktop: keep column widths, lower and shorten Marketplace under a full-width header. */
+.portal-home .hero {height:auto;min-height:0;padding-bottom:22px}
 @media (min-width:1201px) {
   .portal-home .portal-header {width:100%}
   .portal-home .right-col {margin-top:16px}
