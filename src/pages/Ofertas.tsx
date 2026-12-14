@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Search, ShoppingBasket, Store } from "lucide-react";
+import { Home, Search, ShoppingBasket, Store } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { useCityToday } from "@/features/promotions/use-city-today";
 import { searchPublicOffers } from "@/features/promotions/offer-api";
 
 export default function Ofertas() {
+  const navigate = useNavigate();
   const today = useCityToday();
   const [product, setProduct] = useState("");
   const [market, setMarket] = useState("");
@@ -41,6 +42,16 @@ export default function Ofertas() {
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="container mx-auto flex-1 px-4 py-10 sm:py-14">
+        <div className="mb-6 flex gap-2">
+          <Button
+            type="button"
+            onClick={() => navigate('/')}
+            className="gap-2 bg-green-500 hover:bg-green-600 text-white rounded-lg px-6"
+          >
+            <Home className="w-4 h-4" />
+            Início
+          </Button>
+        </div>
         <div className="mb-8 max-w-3xl space-y-3">
           <p className="flex items-center gap-2 font-semibold text-primary">
             <ShoppingBasket aria-hidden="true" className="h-5 w-5" /> Compras em Guaíra
