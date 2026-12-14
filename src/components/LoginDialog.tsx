@@ -269,7 +269,7 @@ export function LoginDialog({ open, onOpenChange, onLoginSuccess, initialTab = '
             </Button>
 
             <Button onClick={() => setShowEmailConfirm(false)} className="w-full" variant="outline">
-              Voltar para Login
+              Abrir login
             </Button>
           </div>
         </DialogContent>

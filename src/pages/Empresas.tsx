@@ -13,7 +13,7 @@ import { PortalBackButton } from "@/components/portal/PortalBackButton";
 ║  - Paginação (12 empresas por página)                                        ║
 ║  - Modal completo com detalhes da empresa                                     ║
 ║  - Sistema de favoritos                                                       ║
-║  - Botões de navegação: Voltar e Página Inicial                              ║
+║  - Navegação: Página Inicial                              ║
 ║                                                                               ║
 ║  ⚠️  NÃO CONFUNDIR COM: src/components/SearchSection.tsx (busca homepage)    ║
 ║                                                                               ║
@@ -30,7 +30,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Building2, RefreshCcw, LocateFixed, Phone, Mail, Globe, Clipboard, ExternalLink, Heart, Check, Loader2, ArrowLeft, Home, Search, Sparkles, Utensils, ShoppingCart, Stethoscope, Shirt, Wrench, Car, Monitor, Book, Trophy, PartyPopper, PawPrint, Briefcase, DollarSign, Tv, Key, Package, Factory, Landmark, PlusCircle } from "lucide-react";
+import { MapPin, Building2, RefreshCcw, LocateFixed, Phone, Mail, Globe, Clipboard, ExternalLink, Heart, Check, Loader2, Home, Search, Sparkles, Utensils, ShoppingCart, Stethoscope, Shirt, Wrench, Car, Monitor, Book, Trophy, PartyPopper, PawPrint, Briefcase, DollarSign, Tv, Key, Package, Factory, Landmark, PlusCircle } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { LoginDialog } from "@/components/LoginDialog";
@@ -303,7 +303,7 @@ const Empresas = () => {
       <Header />
       <main className="flex-grow container mx-auto px-4 py-12 space-y-12">
         {/* Premium Hero Section */}
-        <section className="relative pt-12 pb-20 overflow-hidden bg-background">
+        <section className="portal-page-intro relative pt-12 pb-20 overflow-hidden bg-background">
           <div className="absolute top-0 right-0 -mr-24 -mt-24 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />
           <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]" />
 
@@ -363,7 +363,7 @@ const Empresas = () => {
         ) : (
           <>
             {/* Filtros de Busca e Identificação */}
-            <Card className="bg-card border-none shadow-2xl rounded-[3rem] p-6 md:p-10 mb-12 relative">
+            <Card className="portal-filter-panel bg-card border-none shadow-2xl rounded-[3rem] p-6 md:p-10 mb-12 relative">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 relative z-10">
                 {/* Busca Rápida */}
                 <div className="space-y-3 lg:col-span-1">
@@ -636,13 +636,7 @@ const Empresas = () => {
             {selecionada ? (
               <div className="w-full max-w-5xl mx-auto">
                 <div className="mb-4">
-                  <Button
-                    onClick={() => navigate('/empresas')}
-                    className="gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-lg"
-                  >
-                    <ArrowLeft className="h-4 w-4" />
-                    Voltar para lista
-                  </Button>
+
                 </div>
                 <div
                   className="w-full border border-border/50 rounded-[2.5rem] bg-card shadow-2xl overflow-hidden"

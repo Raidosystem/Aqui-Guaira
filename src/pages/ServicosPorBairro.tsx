@@ -3,7 +3,6 @@ import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   MapPin,
-  ArrowLeft,
   Search,
   Building2,
   Hospital,
@@ -192,8 +191,8 @@ export default function ServicosPorBairro() {
             onClick={() => setBairroSelecionado(null)}
             className="gap-2 bg-green-500 hover:bg-green-600 text-white rounded-lg px-6"
           >
-            <ArrowLeft className="w-4 h-4" />
-            Ver outros bairros
+            <MapPin className="w-4 h-4" />
+            Escolher outro bairro
           </Button>
         </div>
 

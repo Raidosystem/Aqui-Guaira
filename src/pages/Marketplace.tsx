@@ -127,7 +127,7 @@ const Marketplace = () => {
 
       <main className="flex-grow">
         {/* Marketplace Hero Section - Premium Design */}
-        <section className="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-background">
+        <section className="portal-page-intro relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-background">
           {/* Elementos decorativos */}
           <div className="absolute top-0 right-0 -mr-24 -mt-24 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />
           <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />

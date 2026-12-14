@@ -5,7 +5,7 @@ import {
     Image as ImageIcon, Smile, MapPin, Calendar,
     MessageCircle, Repeat2, Heart, Share, Trash2, ShieldCheck,
     TrendingUp, Sparkles, X, Plus, CheckCircle2, MoreVertical,
-    Loader2, ArrowLeft, Send, MessageSquare, Quote, Pencil, ShieldAlert,
+    Loader2, Send, MessageSquare, Quote, Pencil, ShieldAlert,
     MapPinned, Camera, History, Check, AlertCircle, Clock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -300,7 +300,7 @@ const XFeed = () => {
 
             <main className="flex-grow">
                 {/* Premium Hero Section */}
-                <section className="relative pt-12 pb-20 overflow-hidden bg-background">
+                <section className="portal-page-intro relative pt-12 pb-20 overflow-hidden bg-background">
                     <div className="absolute top-0 right-0 -mr-24 -mt-24 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />
                     <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]" />
 
@@ -308,13 +308,7 @@ const XFeed = () => {
                         {/* Navegação */}
                         <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
                             <div className="flex gap-2">
-                                <Button
-                                    onClick={() => navigate(-1)}
-                                    className="gap-2 bg-green-500 hover:bg-green-600 text-white rounded-lg px-6"
-                                >
-                                    <ArrowLeft className="w-4 h-4" />
-                                    Voltar
-                                </Button>
+
                                 <Button
                                     onClick={() => navigate('/')}
                                     className="gap-2 bg-green-500 hover:bg-green-600 text-white rounded-lg px-6"

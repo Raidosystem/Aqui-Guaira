@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { 
-  Calendar, ArrowLeft, Home, MapPin, Clock, Users, 
+  Calendar, Home, MapPin, Clock, Users,
   Church, Trophy, Palette, TreePine, Building2, 
   Filter, Search, ExternalLink, Info, Sparkles,
   CalendarDays, CalendarClock, Star
@@ -108,21 +108,13 @@ export default function AgendaEventos() {
 
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative pt-12 pb-20 overflow-hidden bg-gradient-to-br from-indigo-50 via-background to-purple-50 dark:from-indigo-950/20 dark:via-background dark:to-purple-950/20">
+        <section className="portal-page-intro relative pt-12 pb-20 overflow-hidden bg-gradient-to-br from-indigo-50 via-background to-purple-50 dark:from-indigo-950/20 dark:via-background dark:to-purple-950/20">
           <div className="absolute top-0 right-0 -mr-24 -mt-24 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px]" />
           <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[120px]" />
           
           <div className="container mx-auto px-4 relative z-10">
             <div className="flex items-center gap-3 mb-6">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => navigate(-1)}
-                className="gap-2 hover:gap-3 transition-all"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Voltar
-              </Button>
+
               <Button
                 variant="ghost"
                 size="sm"

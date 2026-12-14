@@ -237,7 +237,7 @@ const AquiResolve = () => {
       <Header />
       <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-primary/5 border-b">
+        <section className="portal-page-intro relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-primary/5 border-b">
           <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
           <div className="container mx-auto px-4 py-12 relative">
             <div className="flex gap-2 mb-6">

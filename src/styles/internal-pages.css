@@ -1,0 +1,114 @@
+/* Compact page openings without changing the approved home hero or the header. */
+.portal-internal-page h1:is([class~="text-5xl"], [class~="text-6xl"], [class~="sm:text-5xl"], [class~="md:text-5xl"], [class~="md:text-6xl"]) {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.portal-internal-page h1 br { display: none; }
+.portal-internal-page h2[class~="text-3xl"] {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.25;
+}
+.portal-internal-page main.container,
+.portal-internal-page main > .container {
+  padding-top: 1.5rem;
+}
+.portal-internal-page main[class~="space-y-12"] > :not([hidden]) ~ :not([hidden]),
+.portal-internal-page main > .container[class~="space-y-10"] > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.5rem;
+}
+.portal-internal-page .portal-page-intro {
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
+}
+.portal-internal-page .portal-page-intro > .container[class~="py-12"] {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.portal-internal-page .portal-page-intro :is(.mb-6, .mb-8, .mb-10, .mb-12) {
+  margin-bottom: 1rem;
+}
+.portal-internal-page .portal-page-intro :is(.space-y-4, .space-y-6, .space-y-8) > :not([hidden]) ~ :not([hidden]) {
+  margin-top: .75rem;
+}
+.portal-internal-page .portal-page-intro h1 + p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.portal-internal-page .portal-page-intro .inline-flex[class~="p-3"] {
+  padding: .5rem;
+  margin-bottom: 0;
+}
+.portal-internal-page .portal-page-intro .inline-flex[class~="p-3"] > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.portal-internal-page .portal-page-intro :is(button, a)[class~="py-8"] {
+  min-height: 2.75rem;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+  font-size: 1rem;
+}
+.portal-internal-page .portal-filter-panel { padding: 1.25rem; }
+@media (max-width: 640px) {
+  .portal-internal-page .portal-page-intro {
+    padding-top: 1rem;
+    padding-bottom: 1.25rem;
+  }
+  .portal-internal-page main.container,
+  .portal-internal-page main > .container { padding-top: 1rem; }
+  .portal-internal-page .portal-filter-panel { padding: 1rem; }
+}
+
+/* Keep the guest sign-in callout useful without pushing the public filters away. */
+.portal-internal-page .portal-guest-access {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+}
+.portal-internal-page .portal-guest-access > :not([hidden]) ~ :not([hidden]) { margin-top: 0; }
+.portal-internal-page .portal-guest-access > div:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: .5rem;
+  margin: 0;
+}
+.portal-internal-page .portal-guest-access > div:first-child svg { width: 1.5rem; height: 1.5rem; }
+.portal-internal-page .portal-guest-access > div:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+.portal-internal-page .portal-guest-access > button {
+  grid-column: 3;
+  grid-row: 1;
+  width: auto;
+  height: 2.75rem;
+  padding: .5rem 1rem;
+  font-size: 1rem;
+}
+.portal-internal-page .portal-guest-access > p:last-child {
+  grid-column: 3;
+  grid-row: 2;
+  max-width: 13rem;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .portal-internal-page .portal-guest-access { grid-template-columns: 2.5rem minmax(0, 1fr); padding: 1rem; }
+  .portal-internal-page .portal-guest-access > div:first-child { grid-row: 1; }
+  .portal-internal-page .portal-guest-access > div:nth-child(2) { grid-row: 1; }
+  .portal-internal-page .portal-guest-access > button { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .portal-internal-page .portal-guest-access > p:last-child { grid-column: 1 / -1; grid-row: 3; max-width: none; }
+}
+
+/* Utility filters stay prominent but compact, including the six health filters. */
+.portal-internal-page .portal-page-stats { gap: .5rem; }
+.portal-internal-page .portal-page-stats > button { min-width: 0; padding: .75rem .5rem; }
+.portal-internal-page .portal-page-stats > button > div:first-child { width: 2rem; height: 2rem; margin-bottom: .25rem; }
+.portal-internal-page .portal-page-stats > button > div:first-child svg { width: 1.125rem; height: 1.125rem; }
+.portal-internal-page .portal-page-stats > button > p[class~="text-2xl"] { font-size: 1.25rem; line-height: 1.4; }
+.portal-internal-page .portal-page-stats > button > p:last-of-type { letter-spacing: .03em; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .portal-internal-page .portal-page-stats-six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

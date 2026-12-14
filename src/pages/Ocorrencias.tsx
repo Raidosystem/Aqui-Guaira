@@ -242,7 +242,7 @@ export default function Ocorrencias() {
 
       <main className="flex-grow">
         {/* Premium Hero Section */}
-        <section className="relative pt-12 pb-20 overflow-hidden bg-background">
+        <section className="portal-page-intro relative pt-12 pb-20 overflow-hidden bg-background">
           <div className="absolute top-0 right-0 -mr-24 -mt-24 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[100px]" />
           <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-[400px] h-[400px] bg-amber-500/5 rounded-full blur-[100px]" />
 
@@ -276,8 +276,8 @@ export default function Ocorrencias() {
 
             {/* Área de ação: Login ou Registrar */}
             {!user ? (
-              <div className="max-w-lg mx-auto">
-                <Card className="bg-card/80 backdrop-blur-sm border border-amber-500/20 shadow-2xl rounded-[2rem] p-8 text-center space-y-5">
+              <div className="max-w-3xl mx-auto">
+                <Card className="portal-guest-access bg-card/80 backdrop-blur-sm border border-amber-500/20 shadow-2xl rounded-[2rem] p-8 text-center space-y-5">
                   <div className="inline-flex p-4 bg-amber-500/10 rounded-2xl mx-auto">
                     <Shield className="w-10 h-10 text-amber-500" />
                   </div>

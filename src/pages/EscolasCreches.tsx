@@ -119,7 +119,7 @@ const EscolasCreches = () => {
 
       <main className="flex-grow">
         {/* Premium Hero Section */}
-        <section className="relative pt-12 pb-20 overflow-hidden bg-background">
+        <section className="portal-page-intro relative pt-12 pb-20 overflow-hidden bg-background">
           <div className="absolute top-0 right-0 -mr-24 -mt-24 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />
           <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]" />
 
@@ -152,7 +152,7 @@ const EscolasCreches = () => {
               </div>
 
               {/* Estatísticas Rápidas - Cards Clicáveis */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+              <div className="portal-page-stats grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
                 {[
                   { label: "Todas", value: totalUnidades, color: "bg-blue-100", textColor: "text-blue-600", icon: School, categoria: 'todas' },
                   { label: "Municipais", value: totalMunicipal, color: "bg-green-100", textColor: "text-green-600", icon: Baby, categoria: 'municipal' },
@@ -162,6 +162,7 @@ const EscolasCreches = () => {
                   <button
                     key={i}
                     onClick={() => setFiltroCategoria(stat.categoria)}
+                    aria-pressed={filtroCategoria === stat.categoria}
                     className={`bg-card p-4 rounded-[2rem] border shadow-sm transition-all hover:shadow-xl hover:scale-105 cursor-pointer ${
                       filtroCategoria === stat.categoria 
                         ? 'border-primary ring-2 ring-primary ring-offset-2' 

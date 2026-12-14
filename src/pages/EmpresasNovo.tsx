@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Home, Search, ChevronDown, ChevronUp } from 'lucide-react';
+import { Home, Search, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import categoriasData from '@/data/categorias-empresas.json';
 
@@ -48,13 +48,7 @@ const EmpresasNovo = () => {
                 </p>
               </div>
               <div className="flex gap-2 w-full sm:w-auto">
-                <Button
-                  onClick={() => navigate(-1)}
-                  className="gap-2 bg-orange-500 hover:bg-orange-600 text-white flex-1 sm:flex-initial"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Voltar
-                </Button>
+
                 <Button
                   onClick={() => navigate('/')}
                   className="gap-2 bg-green-500 hover:bg-green-600 text-white flex-1 sm:flex-initial"

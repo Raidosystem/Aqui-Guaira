@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, Building2, RefreshCcw, LocateFixed, Phone, Mail, Globe, Clipboard, ExternalLink, Heart, Check, Loader2, ArrowLeft, Home } from "lucide-react";
+import { MapPin, Building2, RefreshCcw, LocateFixed, Phone, Mail, Globe, Clipboard, ExternalLink, Heart, Check, Loader2, Home } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { LoginDialog } from "@/components/LoginDialog";
@@ -241,13 +241,7 @@ const Empresas = () => {
       <main className="flex-grow container mx-auto px-4 py-12 space-y-12">
         {/* Botões de Navegação */}
         <div className="flex gap-2">
-          <Button
-            onClick={() => navigate(-1)}
-            className="gap-2 bg-orange-500 hover:bg-orange-600 text-white"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Voltar
-          </Button>
+
           <Button
             onClick={() => navigate('/')}
             className="gap-2 bg-green-500 hover:bg-green-600 text-white"

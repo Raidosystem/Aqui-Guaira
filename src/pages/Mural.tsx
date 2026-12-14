@@ -256,7 +256,7 @@ const Mural = () => {
       <Header />
 
       <main className="flex-grow">
-        <section className="relative pt-12 pb-20 overflow-hidden bg-background">
+        <section className="portal-page-intro relative pt-12 pb-20 overflow-hidden bg-background">
           <div className="absolute top-0 right-0 -mr-24 -mt-24 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />
           <div className="container mx-auto px-4 relative z-10">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-12">

@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
-import { Loader2, Clock, CheckCircle2, User2, ArrowLeft, XCircle, MapPin } from "lucide-react";
+import { Loader2, Clock, CheckCircle2, User2, XCircle, MapPin } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -120,14 +120,7 @@ const MeusPosts = () => {
       <Header />
       <main className="container mx-auto px-4 py-12 pb-32 space-y-10 flex-grow">
         <div className="flex items-center gap-4">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => navigate('/mural')}
-            className="flex-shrink-0"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
+
           <div className="flex-1">
             <h2 className="text-3xl font-bold gradient-text flex items-center gap-2">
               <User2 className="w-8 h-8" />

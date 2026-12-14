@@ -44,3 +44,10 @@ O usuário aprovou retirar o formulário grande da inicial e abrir a busca compl
 Os seis atalhos aprovados são: Ofertas dos mercados, Vagas de Emprego, Saúde na Prática, Aqui Resolve, Serviços por Bairro e Escolas e Creches. Aqui Resolve usa “Profissionais perto de você”. Retirar Ofertas, Serviços por Bairro e Escolas do Mais; levar Mural, Ocorrências e Pets ao Mais, preservando Achados e Perdidos, Farmácia de Plantão, Sua Empresa e Sobre Guaíra. Esta decisão substitui a lista anterior dos seis atalhos.
 
 Depois dos testes locais, o usuário autorizou expressamente commit, push e deploy automático pela Vercel desta entrega de busca e navegação. Preparar sobre a main atual e preservar as alterações locais de segurança, Auth, PDFs e SQL na pasta canônica. Esta publicação de interface não comprova o fechamento do Real Contract Gate de segurança.
+
+
+## Páginas internas compactas e sem Voltar — aprovação de 14/12/2026
+
+O usuário aprovou títulos e espaços iniciais menores nas páginas internas, preservando a página inicial, o cabeçalho e os demais comportamentos. Remover todos os controles Voltar; manter Início com ícone de casa e ação existente. Usar Abrir login onde a ação reabre o login. Não reintroduzir controles Voltar em futuras integrações. O CSS compartilhado fica restrito a portal-internal-page.
+
+Após conferir a versão local, o usuário autorizou expressamente publicar estas correções visuais na main. A entrega deve conter somente o diff visual sobre a main atual, preservando o trabalho local de segurança separado. Não incorporar Auth, permissões, PDFs, SQL, ambientes ou dependências em revisão. Esta publicação visual não fecha o Real Contract Gate de segurança, que permanece BLOCKED.
