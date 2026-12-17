@@ -25,7 +25,35 @@
 .portal-home .category-card>div:last-child{padding:6px}
 /* One compact advertisement, with the identity of each partner. */
 .portal-home .featured-partners{min-width:0;container-type:inline-size;padding:14px;background:transparent;box-shadow:none;color:#fff7e9}
-.portal-home .featured-partners .section-heading h2,.portal-home .featured-partners .section-heading>a{color:#fff7e9;text-shadow:0 1px 4px #0009}
+.portal-home .featured-partners .section-heading h2{color:#fff7e9;text-shadow:0 1px 4px #0009}
+.portal-home .featured-partners .partner-directory {
+  flex: none;
+  min-height: 40px;
+  gap: 10px;
+  padding: 5px 6px 5px 16px;
+  border: 1px solid #e7c485b3;
+  border-radius: 999px;
+  background: #16382f;
+  color: #fff7e9;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: 0 2px 8px #091d1733;
+}
+.portal-home .partner-directory svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #e7c485;
+  color: #16382f;
+}
+.portal-home .featured-partners .partner-directory:hover { background: #245242; border-color: #e7c485; }
+.portal-home .partner-directory:focus-visible { outline: 3px solid #fff7e9; outline-offset: 3px; }
+@container (max-width: 390px) {
+  .portal-home .featured-partners .section-heading h2 { font-size: clamp(17px, 5.3cqi, 19px); }
+  .portal-home .featured-partners .partner-directory { gap: 6px; padding-left: 11px; font-size: 12px; }
+}
 .portal-home .partner-slides{margin-top:13px;border-radius:10px;overflow:hidden}
 .portal-home .partner-slide{--partner-bg:#e7eddf;--partner-ink:#163b29;--partner-muted:#49634f;--partner-accent:#214d35;--partner-button-ink:#fff;display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;height:186px;background:var(--partner-bg);color:var(--partner-ink)}
 .portal-home .partner-slide[hidden]{display:none}
@@ -47,14 +75,7 @@
 .portal-home .partner-copy p{font-size:11px;line-height:1.4;color:var(--partner-muted);margin:0 0 13px}
 .portal-home .partner-copy>a{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:8px 11px;border-radius:6px;font-size:10px;font-weight:700;line-height:1.2;color:var(--partner-button-ink);background:var(--partner-accent);text-shadow:none}
 .portal-home .partner-copy>a:hover{filter:brightness(1.1)}
-.portal-home .partner-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-.portal-home .partner-tabs,.portal-home .partner-arrows{display:flex;align-items:center;gap:4px}
-.portal-home .partner-controls button{display:grid;place-items:center;width:28px;height:28px;border:1px solid #fff6;background:#10251e55;color:#fff7e9;border-radius:50%;padding:0}
-.portal-home .partner-controls button:hover{background:#ffffff26}
-.portal-home .partner-tabs button{border:0;width:auto;padding:0 10px;font-size:10px;font-weight:500;line-height:1;border-radius:5px;color:#eee8d8}
-.portal-home .partner-tabs button[aria-current=true]{background:#e7c485;color:#20382d;font-weight:700}
-.portal-home .partner-count{font-size:10px;color:#eee8d8;margin-right:6px;font-variant-numeric:tabular-nums}
-@container(max-width:420px){.portal-home .partner-slide{grid-template-columns:36% minmax(0,1fr);height:210px}.portal-home .partner-logo{padding:8px}.portal-home .partner-logo img{height:136px}.portal-home .partner-slide--acig .partner-logo img{height:100px}.portal-home .partner-copy{padding:14px 12px}.portal-home .partner-copy h3{font-size:21px}.portal-home .partner-badge{font-size:8px;gap:4px}.portal-home .partner-copy>a{padding:8px;font-size:9px;gap:5px}.portal-home .partner-tabs button{padding:0 7px;font-size:9px}.portal-home .partner-count{display:none}}
+@container(max-width:420px){.portal-home .partner-slide{grid-template-columns:36% minmax(0,1fr);height:210px}.portal-home .partner-logo{padding:8px}.portal-home .partner-logo img{height:136px}.portal-home .partner-slide--acig .partner-logo img{height:100px}.portal-home .partner-copy{padding:14px 12px}.portal-home .partner-copy h3{font-size:21px}.portal-home .partner-badge{font-size:8px;gap:4px}.portal-home .partner-copy>a{padding:8px;font-size:9px;gap:5px}}
 .portal-home .feature-row{grid-template-columns:minmax(0,1fr)}
 .portal-home .side-bottom .sidebar-city-story{display:flex;align-items:flex-end;min-width:0;min-height:0;height:100%}
 .portal-home .sidebar-city-story .story-content{width:100%;padding:18px 14px;gap:12px}
