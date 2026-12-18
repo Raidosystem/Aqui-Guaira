@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 // Header and Footer clones removed for a cleaner Sidebar logic
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -43,7 +43,8 @@ import {
   Facebook,
   Briefcase,
   Trash2,
-  Calendar
+  Calendar,
+  type LucideIcon,
 } from "lucide-react";
 import {
   supabase,
@@ -62,6 +63,19 @@ import {
 import { toast } from "@/components/ui/sonner";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import categoriasData from "@/data/categorias-empresas.json";
+
+const tiposContrato: { value: Vaga["tipo"]; label: string }[] = [
+  { value: "CLT", label: "CLT (Efetivo)" },
+  { value: "PJ", label: "PJ (Contrato)" },
+  { value: "Estágio", label: "Estágio" },
+  { value: "Freelance", label: "Freelance" },
+  { value: "Outro", label: "Outro" },
+];
+
+const statusVaga: { value: Vaga["status"]; label: string }[] = [
+  { value: "aberta", label: "Aberta (Visível)" },
+  { value: "cerrada", label: "Encerrada (Oculta)" },
+];
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -88,16 +102,13 @@ const Dashboard = () => {
   const [site, setSite] = useState("");
   const [instagram, setInstagram] = useState("");
   const [facebook, setFacebook] = useState("");
-  const [linkGoogleMaps, setLinkGoogleMaps] = useState("");
 
-
-
-  const carregarCategorias = async () => {
+  const carregarCategorias = useCallback(async () => {
     const cats = await buscarCategorias();
     setCategorias(cats.map(c => c.nome));
-  };
+  }, []);
 
-  const carregarPosts = async (empresaId: string) => {
+  const carregarPosts = useCallback(async (empresaId: string) => {
     setLoadingPosts(true);
     try {
       // TODO: Migrar para Supabase quando implementar posts de empresas
@@ -111,13 +122,9 @@ const Dashboard = () => {
     } finally {
       setLoadingPosts(false);
     }
-  };
-
-  useEffect(() => {
-    verificarAutenticacao();
   }, []);
 
-  const verificarAutenticacao = async () => {
+  const verificarAutenticacao = useCallback(async () => {
     const auth = localStorage.getItem('empresa_auth');
 
     if (!auth) {
@@ -151,7 +158,6 @@ const Dashboard = () => {
       setSite(data.site || "");
       setInstagram(data.instagram || "");
       setFacebook(data.facebook || "");
-      setLinkGoogleMaps(data.link_google_maps || "");
 
       // Carregar posts, categorias e vagas
       carregarPosts(empresaId);
@@ -166,7 +172,11 @@ const Dashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [carregarCategorias, carregarPosts, navigate]);
+
+  useEffect(() => {
+    void verificarAutenticacao();
+  }, [verificarAutenticacao]);
 
   const handleLogout = () => {
     localStorage.removeItem('empresa_auth');
@@ -229,7 +239,6 @@ const Dashboard = () => {
         site: site || null,
         instagram: instagram || null,
         facebook: facebook || null,
-        google_maps_link: linkGoogleMaps || null,
       });
 
       if (!sucesso) throw new Error('Falha ao salvar');
@@ -626,16 +635,17 @@ const Dashboard = () => {
                         </div>
                         <div className="space-y-2">
                           <Label>Tipo de Contrato</Label>
-                          <Select value={vagaEmEdicao.tipo} onValueChange={(v: any) => setVagaEmEdicao({ ...vagaEmEdicao, tipo: v })}>
+                          <Select value={vagaEmEdicao.tipo} onValueChange={value => {
+                            const option = tiposContrato.find(item => item.value === value);
+                            if (option) setVagaEmEdicao({ ...vagaEmEdicao, tipo: option.value });
+                          }}>
                             <SelectTrigger className="rounded-xl">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
-                              <SelectItem value="CLT">CLT (Efetivo)</SelectItem>
-                              <SelectItem value="PJ">PJ (Contrato)</SelectItem>
-                              <SelectItem value="Estágio">Estágio</SelectItem>
-                              <SelectItem value="Freelance">Freelance</SelectItem>
-                              <SelectItem value="Outro">Outro</SelectItem>
+                              {tiposContrato.map(({ value, label }) => (
+                                <SelectItem key={value} value={value}>{label}</SelectItem>
+                              ))}
                             </SelectContent>
                           </Select>
                         </div>
@@ -652,13 +662,17 @@ const Dashboard = () => {
                         </div>
                         <div className="space-y-2">
                           <Label>Status</Label>
-                          <Select value={vagaEmEdicao.status} onValueChange={(v: any) => setVagaEmEdicao({ ...vagaEmEdicao, status: v })}>
+                          <Select value={vagaEmEdicao.status} onValueChange={value => {
+                            const option = statusVaga.find(item => item.value === value);
+                            if (option) setVagaEmEdicao({ ...vagaEmEdicao, status: option.value });
+                          }}>
                             <SelectTrigger className="rounded-xl">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">
-                              <SelectItem value="aberta">Aberta (Visível)</SelectItem>
-                              <SelectItem value="cerrada">Encerrada (Oculta)</SelectItem>
+                              {statusVaga.map(({ value, label }) => (
+                                <SelectItem key={value} value={value}>{label}</SelectItem>
+                              ))}
                             </SelectContent>
                           </Select>
                         </div>
@@ -808,7 +822,15 @@ const Dashboard = () => {
 
 // --- HELPER COMPONENTS (Identical pattern to Admin for consistency) ---
 
-function StatCard({ label, value, sub, icon: Icon, color }: any) {
+type StatCardProps = {
+  label: string;
+  value: string | number;
+  sub: string;
+  icon: LucideIcon;
+  color: string;
+};
+
+function StatCard({ label, value, sub, icon: Icon, color }: StatCardProps) {
   return (
     <Card className="p-6 border-zinc-200 dark:border-zinc-800 shadow-sm rounded-3xl">
       <div className="flex items-center gap-4">
@@ -827,7 +849,17 @@ function StatCard({ label, value, sub, icon: Icon, color }: any) {
   );
 }
 
-function ContactField({ icon: Icon, label, value, editing, onChange, placeholder, isWa }: any) {
+type ContactFieldProps = {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  editing: boolean;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  isWa?: boolean;
+};
+
+function ContactField({ icon: Icon, label, value, editing, onChange, placeholder, isWa }: ContactFieldProps) {
   return (
     <div className="space-y-1.5 p-4 bg-zinc-50/50 dark:bg-zinc-800/20 rounded-2xl border border-zinc-100 dark:border-zinc-800">
       <div className="flex items-center gap-2 mb-2 text-zinc-400">

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -38,12 +38,22 @@ const haversineKm = (lat1: number, lon1: number, lat2: number, lon2: number) => 
   return R * c;
 };
 
+type Localizacao = { lat: number; lng: number };
+
+function distanciaAteEmpresa(origem: Localizacao | null, empresa: EmpresaCompleta) {
+  const { latitude, longitude } = empresa;
+  if (!origem || !Number.isFinite(latitude) || !Number.isFinite(longitude)
+      || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null;
+
+  return haversineKm(origem.lat, origem.lng, latitude, longitude);
+}
+
 const Empresas = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState<string>("todas");
   const [bairro, setBairro] = useState<string>("todos");
-  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [userLocation, setUserLocation] = useState<Localizacao | null>(null);
   const [locError, setLocError] = useState<string | null>(null);
   const [maxDistance, setMaxDistance] = useState<number>(20); // km
   const [loadingLoc, setLoadingLoc] = useState(false);
@@ -61,6 +71,7 @@ const Empresas = () => {
   // Estado para modal de detalhes
   const [detalheAberto, setDetalheAberto] = useState(false);
   const [selecionada, setSelecionada] = useState<EmpresaCompleta | null>(null);
+  const distanciaSelecionada = selecionada ? distanciaAteEmpresa(userLocation, selecionada) : null;
 
   // Carregar dados iniciais
   useEffect(() => {
@@ -88,7 +99,7 @@ const Empresas = () => {
       // Limpar o parâmetro da URL após aplicar o filtro
       setSearchParams({});
     }
-  }, [searchParams, empresas]);
+  }, [searchParams, empresas, setSearchParams]);
 
   const carregarDados = async () => {
     setLoading(true);
@@ -138,7 +149,7 @@ const Empresas = () => {
 
   const empresasFiltradas = useMemo(() => {
     return empresas.map(emp => {
-      const distancia = userLocation ? haversineKm(userLocation.lat, userLocation.lng, emp.latitude, emp.longitude) : null;
+      const distancia = distanciaAteEmpresa(userLocation, emp);
       return { ...emp, distancia };
     })
       .filter(emp => {
@@ -242,12 +253,11 @@ const Empresas = () => {
         {/* Botões de Navegação */}
         <div className="flex gap-2">
 
-          <Button
-            onClick={() => navigate('/')}
-            className="gap-2 bg-green-500 hover:bg-green-600 text-white"
-          >
-            <Home className="w-4 h-4" />
-            Página Inicial
+          <Button asChild className="gap-2 bg-green-500 hover:bg-green-600 text-white">
+            <Link to="/">
+              <Home className="w-4 h-4" />
+              Página Inicial
+            </Link>
           </Button>
         </div>
         
@@ -410,7 +420,7 @@ const Empresas = () => {
                       </div>
                       
                       {/* Categoria */}
-                      <Badge className="flex-shrink-0">{emp.categoria}</Badge>
+                      {emp.categoria_nome && <Badge className="flex-shrink-0">{emp.categoria_nome}</Badge>}
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{emp.descricao}</p>
                     <div className="flex items-center justify-between text-xs mt-2">
@@ -513,7 +523,7 @@ const Empresas = () => {
                   <div className="flex flex-col gap-1 flex-1 min-w-0">
                     <h3 className="text-xl sm:text-2xl font-bold flex flex-wrap items-center gap-2">
                       <span className="break-words">{selecionada.nome}</span>
-                      <Badge className="whitespace-nowrap">{selecionada.categoria}</Badge>
+                      {selecionada.categoria_nome && <Badge className="whitespace-nowrap">{selecionada.categoria_nome}</Badge>}
                     </h3>
                   </div>
                 </div>
@@ -618,8 +628,8 @@ const Empresas = () => {
                     <div className="text-sm flex flex-col gap-1">
                       <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />{selecionada.bairro}</span>
                       {selecionada.endereco && <span className="text-muted-foreground break-words">{selecionada.endereco}</span>}
-                      {userLocation && (
-                        <span className="text-xs mt-1">Distância estimada: {haversineKm(userLocation.lat, userLocation.lng, selecionada.lat, selecionada.lng).toFixed(2)} km</span>
+                      {distanciaSelecionada !== null && (
+                        <span className="text-xs mt-1">Distância estimada: {distanciaSelecionada.toFixed(2)} km</span>
                       )}
                     </div>
                   </div>

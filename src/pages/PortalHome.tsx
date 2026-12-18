@@ -6,6 +6,7 @@ import Header from '@/components/portal/PortalHeader';
 import { cityShortcuts } from '@/components/portal/navigation';
 import CityMap from '@/components/portal/CityMap';
 import FeaturedPartners from '@/components/portal/FeaturedPartners';
+import FooterCredits from '@/components/FooterCredits';
 import CityOverviewCard from '@/components/CityOverviewCard';
 import { LoginDialog } from '@/components/LoginDialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -113,7 +114,10 @@ export default function PortalHome() {
           <ul><li><Link to="/servicos-por-bairro#">Termos de Uso</Link></li><li><Link to="/servicos-por-bairro#">Política de Privacidade</Link></li><li><Link to="/servicos-por-bairro#">Contato</Link></li></ul>
         </nav>
         <div className="footer-join"><h2>Faça parte</h2><p>Seu negócio também<br/>tem lugar aqui.</p><Link className="footer-cta" to="/sua-empresa">Cadastre sua empresa <ArrowRight size={14}/></Link></div>
-        <div className="footer-bottom">© {new Date().getFullYear()} Aqui Guaíra · Portal comunitário · Fotos: Turismo do Município de Guaíra (SP)</div>
+        <div className="footer-bottom text-center">
+          © {new Date().getFullYear()} Aqui Guaíra · Portal comunitário · Fotos: Turismo do Município de Guaíra (SP)
+          <FooterCredits />
+        </div>
       </footer>
     </div>
     <LoginDialog key={authTab} open={loginOpen} onOpenChange={setLoginOpen} initialTab={authTab}/>

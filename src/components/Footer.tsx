@@ -1,6 +1,8 @@
+import FooterCredits from "./FooterCredits";
+
 const Footer = () => {
   return (
-  <footer className="bg-accent/30 border-t border-border mt-16 relative">
+    <footer className="bg-accent/30 border-t border-border mt-16 relative">
       <div className="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(circle_at_20%_20%,hsl(var(--primary)/0.25),transparent_70%)]" />
       <div className="container mx-auto px-4 py-12 relative">
         <div className="grid md:grid-cols-3 gap-8">
@@ -60,20 +62,11 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-border mt-10 pt-6 text-center text-xs text-muted-foreground flex flex-col items-center gap-2">
-          <p className="max-w-lg leading-relaxed">
+        <div className="border-t border-border mt-10 pt-6 text-center text-xs text-muted-foreground">
+          <p className="mx-auto max-w-lg leading-relaxed">
             © {new Date().getFullYear()} Aqui Guaíra • Dados: IBGE • Turismo: Portal Municipal • Projeto colaborativo.
           </p>
-          <div className="flex items-center gap-2">
-            <span className="opacity-70">Construído com React + Vite + Tailwind.</span>
-          </div>
-          <div className="mt-1 flex items-center gap-2">
-            <span className="opacity-70">Feito com</span>
-            <span className="text-[12px]">❤️</span>
-            <span className="px-2 py-0.5 rounded-full border border-border bg-background text-foreground font-semibold">
-              Grupo Raval
-            </span>
-          </div>
+          <FooterCredits />
         </div>
       </div>
     </footer>
